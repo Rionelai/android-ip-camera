@@ -539,6 +539,8 @@ object RecordingsHelper {
     /** Root path of the volume that holds the recordings (default storage or the SAF volume). */
     private fun storageRoot(context: Context): File? {
         val uri = customStorageUri(context) ?: return Environment.getExternalStorageDirectory()
+        // StorageManager.getStorageVolumes() and StorageVolume were added in API 24.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return null
         val docId = try {
             DocumentsContract.getTreeDocumentId(uri)
         } catch (e: Exception) {
@@ -556,6 +558,7 @@ object RecordingsHelper {
         return volumeRoot(volume)
     }
 
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.N)
     @Suppress("DEPRECATION")
     private fun volumeRoot(volume: StorageVolume?): File? {
         if (volume == null) return null

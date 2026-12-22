@@ -2,6 +2,7 @@ package com.github.digitallyrefined.androidipcamera.helpers
 
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.ConfigurationCompat
 import java.nio.charset.StandardCharsets
 import java.util.Locale
 
@@ -23,8 +24,8 @@ object UiStrings {
         if (!appLocales.isEmpty) {
             appLocales[0]?.let { return it }
         }
-        val locales = context.resources.configuration.locales
-        return if (locales.isEmpty) Locale.getDefault() else locales[0]
+        val locales = ConfigurationCompat.getLocales(context.resources.configuration)
+        return if (locales.isEmpty) Locale.getDefault() else locales[0] ?: Locale.getDefault()
     }
 
     fun language(context: Context): String =

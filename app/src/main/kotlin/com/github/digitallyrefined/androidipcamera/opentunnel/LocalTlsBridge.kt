@@ -10,6 +10,7 @@ import java.net.ServerSocket
 import java.net.Socket
 import java.security.SecureRandom
 import java.security.cert.X509Certificate
+import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLSocket
@@ -31,7 +32,7 @@ class LocalTlsBridge(
 ) {
     private val tag = "LocalTlsBridge"
     private var serverSocket: ServerSocket? = null
-    private val sockets = ConcurrentHashMap.newKeySet<Socket>()
+    private val sockets: MutableSet<Socket> = Collections.newSetFromMap(ConcurrentHashMap())
     private var acceptThread: Thread? = null
     @Volatile private var stopped = false
 

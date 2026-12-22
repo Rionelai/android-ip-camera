@@ -39,6 +39,7 @@ import java.net.URLDecoder
 import java.nio.charset.StandardCharsets
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.Collections
 import java.util.Locale
 import java.util.TimeZone
 import kotlin.math.ceil
@@ -236,7 +237,7 @@ class StreamingServerHelper(
     /** Only genuine failed credential checks are counted here; challenge requests are not. */
     private val authRateLimiter = AuthRateLimiter()
     /** Cameras whose zoom details were already logged: /info.json is polled every 3-60 s by the web UI and the values never change. */
-    private val zoomInfoLoggedCameraIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
+    private val zoomInfoLoggedCameraIds: MutableSet<String> = Collections.newSetFromMap(ConcurrentHashMap())
     /** Throttles TLS certificate rejections: a client that does not trust the certificate retries indefinitely. */
     private val tlsCertificateRejectionLog = RepeatedFailureLogThrottle(TLS_CERTIFICATE_REJECTION_LOG_INTERVAL_MS)
     @Volatile

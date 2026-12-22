@@ -21,7 +21,7 @@ android {
 
     defaultConfig {
         applicationId = "com.github.digitallyrefined.androidipcamera"
-        minSdk = 24
+        minSdk = 23
         targetSdk = 36
         versionCode = 260
         versionName = "0.26.0-rc1"
@@ -197,7 +197,7 @@ def resolveRustBinDir = {
     candidates.find { new File(it, "cargo").canExecute() }
 }
 
-def rustApiLevel = 24
+def rustApiLevel = 23
 def rustCrateDir = rootProject.file("opentunnel-native")
 def rustJniDir = project.layout.buildDirectory.dir("rustJniLibs")
 def rustTargetDir = project.layout.buildDirectory.dir("rust-target")
@@ -401,12 +401,12 @@ dependencies {
     implementation 'org.bouncycastle:bcpkix-jdk18on:1.87'
 
     // On-device ML object detection (EfficientDet-Lite0) and sound classification (YAMNet).
-    // LiteRT 2.5.0+ is Play-free; Play AI Pack delivery is in the optional
-    // litert-deployment artifact, which is not needed for bundled/local .tflite models.
-    implementation 'com.google.ai.edge.litert:litert:2.5.0'
+    // Pinned to 2.2.0 for Android 6.0 (API 23) compatibility; 2.3+ requires minSdk 24.
+    implementation 'com.google.ai.edge.litert:litert:2.2.0'
 
     // Background FTP upload of finished recordings.
-    implementation 'androidx.work:work-runtime-ktx:2.12.0'
+    // Pinned to 2.11.2 for Android 6.0 (API 23) compatibility; 2.12+ requires minSdk 24.
+    implementation 'androidx.work:work-runtime-ktx:2.11.2'
     implementation 'commons-net:commons-net:3.13.0'
 
     testImplementation 'junit:junit:4.13.2'

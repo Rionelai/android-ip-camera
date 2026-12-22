@@ -3,6 +3,7 @@ package com.github.digitallyrefined.androidipcamera.helpers
 import android.content.Context
 import android.content.res.Configuration
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.ConfigurationCompat
 import java.util.Locale
 
 /**
@@ -39,12 +40,13 @@ object LocaleFallback {
         val appLocale = if (appLocales.isEmpty) null else appLocales[0]
         if (appLocale != null && appLocale.language != "zh") return context
 
-        val locales = context.resources.configuration.locales
-        if (locales.isEmpty || locales[0].language != "zh") return context
+        val locales = ConfigurationCompat.getLocales(context.resources.configuration)
+        val systemLocale = if (locales.isEmpty) null else locales[0]
+        if (systemLocale == null || systemLocale.language != "zh") return context
 
         // A Chinese per-app language (Simplified or Traditional) wins over the system variant.
         val config = Configuration(context.resources.configuration)
-        config.setLocale(Locale.forLanguageTag(chineseTag(appLocale ?: locales[0])))
+        config.setLocale(Locale.forLanguageTag(chineseTag(appLocale ?: systemLocale)))
         return context.createConfigurationContext(config)
     }
 }

@@ -16,6 +16,7 @@ import java.net.SocketTimeoutException
 import java.net.URI
 import java.net.URL
 import java.util.ArrayDeque
+import java.util.Collections
 import java.util.LinkedHashMap
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
@@ -192,7 +193,7 @@ class OnvifServer(
     private val objectResetFutures = HashMap<String, ScheduledFuture<*>>()
     @Volatile private var motion = false
     @Volatile private var secure = false
-    private val openSockets = ConcurrentHashMap.newKeySet<Socket>()
+    private val openSockets: MutableSet<Socket> = Collections.newSetFromMap(ConcurrentHashMap())
     private val lastAuthRejectWarningNs = AtomicLong(Long.MIN_VALUE)
 
     /** Actual bound TCP port (useful when constructed with port 0). */
@@ -289,9 +290,9 @@ class OnvifServer(
         val haTopics = LinkedHashMap<String, String>()
         for (label in distinct) {
             when {
-                label == "person" -> haTopics.putIfAbsent(TOPIC_PERSON, label)
-                label in VEHICLE_LABELS -> haTopics.putIfAbsent(TOPIC_VEHICLE, label)
-                label in PET_LABELS -> haTopics.putIfAbsent(TOPIC_PET, label)
+                label == "person" -> if (!haTopics.containsKey(TOPIC_PERSON)) haTopics[TOPIC_PERSON] = label
+                label in VEHICLE_LABELS -> if (!haTopics.containsKey(TOPIC_VEHICLE)) haTopics[TOPIC_VEHICLE] = label
+                label in PET_LABELS -> if (!haTopics.containsKey(TOPIC_PET)) haTopics[TOPIC_PET] = label
             }
         }
 

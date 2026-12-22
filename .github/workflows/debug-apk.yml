@@ -1,0 +1,40 @@
+name: Debug APK (API 23 Legacy)
+
+on:
+  push:
+    branches:
+      - android-6-legacy
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug-apk:
+    name: Build debug APK via Dockerfile
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build Docker builder image
+        run: docker build -t android-ip-camera:builder .
+
+      - name: Prepare cache directory
+        run: mkdir -p "$HOME/.cache"
+
+      - name: Build debug APKs
+        run: |
+          docker run --rm \
+            -u "$(id -u):$(id -g)" \
+            -e HOME=/cache \
+            -v "$PWD":/workspace \
+            -v "$HOME/.cache":/cache \
+            android-ip-camera:builder debug
+
+      - name: Upload debug APKs
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-ip-camera-api23-debug-apks
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7

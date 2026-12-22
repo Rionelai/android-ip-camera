@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
 import androidx.core.net.toUri
+import androidx.core.os.ConfigurationCompat
 import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -153,7 +154,7 @@ class SettingsActivity : AppCompatActivity() {
                 // language instead of pinning the language that was active at first launch.
                 isPersistent = false
                 val appLocales = AppCompatDelegate.getApplicationLocales()
-                val systemLocales = resources.configuration.locales
+                val systemLocales = ConfigurationCompat.getLocales(resources.configuration)
                 val effectiveLocale = when {
                     !appLocales.isEmpty -> appLocales[0]
                     systemLocales.isEmpty -> java.util.Locale.getDefault()
