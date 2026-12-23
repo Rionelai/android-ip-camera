@@ -401,8 +401,9 @@ dependencies {
     implementation 'org.bouncycastle:bcpkix-jdk18on:1.87'
 
     // On-device ML object detection (EfficientDet-Lite0) and sound classification (YAMNet).
-    // Pinned to 2.2.0 for Android 6.0 (API 23) compatibility; 2.3+ requires minSdk 24.
-    implementation 'com.google.ai.edge.litert:litert:2.2.0'
+    // Pinned to 1.4.2 for Android 6.0 (API 23) compatibility; 2.2.0 hits a litert-api
+    // namespace collision under AGP 9.5, and 2.3+ requires minSdk 24.
+    implementation 'com.google.ai.edge.litert:litert:1.4.2'
 
     // Background FTP upload of finished recordings.
     // Pinned to 2.11.2 for Android 6.0 (API 23) compatibility; 2.12+ requires minSdk 24.
